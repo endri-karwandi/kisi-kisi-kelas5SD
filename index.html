@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bekal Belajar ASAS Kelas 5</title>
+<meta name="description" content="Ringkasan materi dan latihan ASAS semester ganjil kelas 5 SD, mudah dibaca lewat HP.">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="badge" id="kls">Kelas 5 SD</span>
+    <h1>📘 Bekal Belajar ASAS</h1>
+    <p id="sem">Semester Ganjil · Tahun Ajaran 2026/2027</p>
+    <p id="sek" style="font-weight:800;margin-top:4px"></p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <section class="tips">
+    <h3>💡 Cara belajar</h3>
+    <ol>
+      <li>Pilih mata pelajaran.</li>
+      <li>Baca <b>Ringkasan</b>: ketuk judul topik untuk membukanya.</li>
+      <li>Kerjakan <b>Latihan</b>. Jawaban langsung diperiksa beserta penjelasannya.</li>
+      <li>Ulangi latihan sampai nilaimu 100! 💯</li>
+    </ol>
+  </section>
+</main>
+<footer>Semangat belajar! Jangan lupa berdoa sebelum ujian. 🤲</footer>
+<script src="js/config.js"></script>
+<script>
+(function(){
+  var C = window.CONFIG, g = document.getElementById('grid');
+  document.getElementById('kls').textContent = C.kelas;
+  document.getElementById('sem').textContent = C.semester;
+  document.getElementById('sek').textContent = C.sekolah || '';
+  var skor = {};
+  try { skor = JSON.parse(localStorage.getItem('bekal5_skor') || '{}'); } catch(e) {}
+  C.daftar.forEach(function(m){
+    var a = document.createElement('a');
+    a.className = 'mcard'; a.href = 'mapel.html?m=' + m.id;
+    a.style.setProperty('--c', m.warna);
+    var s = skor[m.id];
+    a.innerHTML = '<span class="ik">' + m.ikon + '</span><b>' + m.nama + '</b><small>Ringkasan + Latihan</small>' +
+      (s != null ? '<span class="done">Nilai ' + s + '</span>' : '');
+    g.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
